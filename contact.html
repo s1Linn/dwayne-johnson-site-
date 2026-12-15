@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Сторінка контактів фан-клубу Двейна Джонсона: реєстрація, вхід, правила спільноти та зворотний зв'язок.">
+  <meta name="author" content="Студентський навчальний проєкт">
+  <title>Двейн Джонсон — Контакти та форми</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__brand">
+        <p class="site-title">Двейн «Скеля» Джонсон</p>
+        <p class="site-header__subtitle">Фан-клуб, контакти та інтерактивні форми</p>
+      </div>
+      <nav class="site-nav" aria-label="Головна навігація">
+        <ul class="site-nav__list">
+          <li><a href="index.html" class="site-nav__link">Головна</a></li>
+          <li><a href="gallery.html" class="site-nav__link">Галерея</a></li>
+          <li><a href="contact.html" class="site-nav__link site-nav__link--active">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Блок 1: Загальна інформація, float для 3 зображень і накладення (relative + absolute) -->
+    <section class="card">
+      <h1>Фан-спільнота та зворотний зв'язок</h1>
+      <div class="contact-top-grid">
+        <div class="contact-top-text clearfix">
+          <img src="images/float-left.png" alt="Спортивна кар'єра" width="180" height="140" class="float-left">
+          <img src="images/float-right.png" alt="Кар'єра в Голлівуді" width="180" height="140" class="float-right">
+          <p>
+            Ця сторінка присвячена взаємодії з шанувальниками творчості Двейна Джонсона. Тут можна
+            зареєструватися у фан-клубі, увійти до особистого кабінету або надіслати пропозицію команді
+            проєкту.
+          </p>
+          <p>
+            Спільнота об'єднує тих, хто стежить за спортивною історією «Скелі» — від студентського футболу
+            та легендарних поєдинків у WWE — і до його найвідоміших ролей у голлівудських блокбастерах.
+          </p>
+
+          <div class="no-wrap-block">
+            <img src="images/float-clear.png" alt="Бізнес-проєкти" width="180" height="140" style="margin-bottom: 10px;">
+            <p>
+              Окрім кіно та реслінгу, Двейн Джонсон активно розвиває власні медіа- та спортивні проєкти,
+              зокрема студію <em>Seven Bucks Productions</em> і футбольну лігу UFL. Діліться своїми ідеями
+              та враженнями у формах нижче.
+            </p>
+          </div>
+        </div>
+
+        <!-- Накладання зображень (relative + absolute + z-index) -->
+        <div class="overlay-stage" aria-label="Накладені картки проєктів">
+          <img src="images/overlay-1.png" alt="Картка WWE" width="180" height="130" class="overlay-img overlay-img--1">
+          <img src="images/overlay-2.png" alt="Картка IMDb" width="180" height="130" class="overlay-img overlay-img--2">
+          <img src="images/overlay-3.png" alt="Картка UFL" width="180" height="130" class="overlay-img overlay-img--3">
+        </div>
+      </div>
+
+      <!-- Вкладки-переходи між формами + кнопка модального вікна -->
+      <nav class="form-tabs-nav" aria-label="Швидкий перехід до форм">
+        <a href="#register-form" class="btn btn--secondary">Форма реєстрації</a>
+        <a href="#login-form" class="btn btn--secondary">Форма входу</a>
+        <a href="#feedback-form" class="btn btn--secondary">Форма зворотного зв'язку</a>
+        <a href="#fan-rules-modal" class="btn btn--primary">Правила фан-клубу</a>
+      </nav>
+    </section>
+
+    <!-- Форма 1: Реєстрація -->
+    <section id="register-form" class="card form-section--register">
+      <h2>Форма реєстрації у фан-клубі</h2>
+      <form action="#" method="get" enctype="multipart/form-data">
+        <fieldset>
+          <legend>Персональні дані учасника</legend>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reg-avatar">Фото профілю (аватар):</label>
+              <input type="file" id="reg-avatar" name="avatar" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-country">Країна проживання:</label>
+              <select id="reg-country" name="country" required>
+                <option value="">-- Оберіть країну --</option>
+                <optgroup label="Європа">
+                  <option value="ua" selected>Україна</option>
+                  <option value="pl">Польща</option>
+                  <option value="de">Німеччина</option>
+                </optgroup>
+                <optgroup label="Північна Америка">
+                  <option value="us">США</option>
+                  <option value="ca">Канада</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-firstname">Ім'я:</label>
+              <input type="text" id="reg-firstname" name="firstname" placeholder="Введіть ім'я" minlength="2" maxlength="40" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-lastname">Прізвище:</label>
+              <input type="text" id="reg-lastname" name="lastname" placeholder="Введіть прізвище" minlength="2" maxlength="40" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone">Номер телефону:</label>
+              <input type="tel" id="reg-phone" name="phone" placeholder="+380XXXXXXXXX" pattern="\+380[0-9]{9}" title="Формат: +380 і 9 цифр" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-social">Посилання на соцмережу:</label>
+              <input type="url" id="reg-social" name="social" placeholder="https://instagram.com/username">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Електронна пошта:</label>
+              <input type="email" id="reg-email" name="email" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Пароль (мін. 8 символів):</label>
+              <input type="password" id="reg-password" name="password" placeholder="********" minlength="8" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-age">Вік:</label>
+              <input type="number" id="reg-age" name="age" min="12" max="100" value="20" step="1">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-birthdate">Дата народження:</label>
+              <input type="date" id="reg-birthdate" name="birthdate" min="1940-01-01" max="2014-12-31">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-color">Колір бейджа учасника:</label>
+              <input type="color" id="reg-color" name="badge_color" value="#d97706">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-rating">Оцінка творчості (1–10):</label>
+              <input type="range" id="reg-rating" name="rating" min="1" max="10" value="9">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Стать:</label>
+            <div class="form-inline-options">
+              <label for="gender-male">
+                <input type="radio" id="gender-male" name="gender" value="male" checked>
+                <span>Чоловіча</span>
+              </label>
+              <label for="gender-female">
+                <input type="radio" id="gender-female" name="gender" value="female">
+                <span>Жіноча</span>
+              </label>
+              <label for="gender-other">
+                <input type="radio" id="gender-other" name="gender" value="other">
+                <span>Інше</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-agree" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="reg-agree" name="agree" required>
+              <span>Погоджуюся з правилами фан-спільноти та обробкою даних</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Зареєструватися</button>
+            <button type="reset" class="btn btn--ghost">Очистити форму</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Форма 2: Вхід -->
+    <section id="login-form" class="card form-section--login">
+      <h2>Форма входу</h2>
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Авторизація учасника</legend>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="login-user">Логін або Email:</label>
+              <input type="text" id="login-user" name="login" placeholder="Введіть логін" required>
+            </div>
+            <div class="form-group">
+              <label for="login-pass">Пароль:</label>
+              <input type="password" id="login-pass" name="password" placeholder="Введіть пароль" minlength="6" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-remember" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="login-remember" name="remember">
+              <span>Запам'ятати мене на цьому пристрої</span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Увійти</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Форма 3: Зворотний зв'язок -->
+    <section id="feedback-form" class="card form-section--feedback">
+      <h2>Форма зворотного зв'язку</h2>
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Надіслати повідомлення</legend>
+          <div class="form-grid">
+            <div>
+              <div class="form-group">
+                <label for="fb-name">Ваше ім'я:</label>
+                <input type="text" id="fb-name" name="name" placeholder="Ім'я" required>
+              </div>
+              <div class="form-group">
+                <label for="fb-email">Електронна пошта:</label>
+                <input type="email" id="fb-email" name="email" placeholder="name@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="fb-topic">Тема повідомлення:</label>
+                <select id="fb-topic" name="topic">
+                  <option value="movies">Пропозиція щодо фільмографії</option>
+                  <option value="facts">Доповнення до біографії</option>
+                  <option value="tech">Технічне питання по сайту</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fb-message">Повідомлення:</label>
+              <textarea id="fb-message" name="message" rows="7" placeholder="Напишіть ваше повідомлення тут..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Відправити повідомлення</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Посилання на соцмережі -->
+    <section class="card">
+      <h2>Офіційні сторінки та соцмережі</h2>
+      <div class="social-links">
+        <a href="https://www.instagram.com/therock/" class="social-badge" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@therock" class="social-badge" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.imdb.com/name/nm0425005/" class="social-badge" target="_blank" rel="noopener">IMDb</a>
+        <a href="https://uk.wikipedia.org/wiki/%D0%94%D0%B2%D0%B5%D0%B9%D0%BD_%D0%94%D0%B6%D0%BE%D0%BD%D1%81%D0%BE%D0%BD" class="social-badge" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальне вікно з position: fixed на чистому CSS (:target) -->
+  <div id="fan-rules-modal" class="modal-backdrop" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modal-title" style="margin: 0;">Правила фан-клубу «The Rock»</h3>
+        <a href="#top" class="modal-close" aria-label="Закрити вікно">&times;</a>
+      </div>
+      <p>
+        1. Поважайте інших учасників спільноти та дотримуйтеся дружнього, конструктивного спілкування.<br>
+        2. Діліться цікавими фактами, рецензіями на фільми та улюбленими моментами з кар'єри актора.<br>
+        3. Уникайте спаму й реклами; пропозиції щодо розвитку сайту надсилайте через форму зворотного зв'язку.
+      </p>
+      <div class="form-actions">
+        <a href="#top" class="btn btn--primary">Зрозуміло, закрити</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Фіксована кнопка повернення нагору -->
+  <a href="#top" class="back-to-top" aria-label="Повернутися нагору">&uarr; Нагору</a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Copyright &copy; 2026 | <a href="index.html">Головна</a> | <a href="gallery.html">Галерея</a></p>
+    </div>
+  </footer>
+</body>
+</html>

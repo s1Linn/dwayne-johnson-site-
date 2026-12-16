@@ -106,7 +106,7 @@ img {
 
 .site-header__brand h1,
 .site-header__brand .site-title {
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   font-weight: 700;
   letter-spacing: 0.3px;
   color: #ffffff;
@@ -170,7 +170,7 @@ main.container {
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
   color: var(--color-primary-dark);
   margin-bottom: 14px;
   border-left: 4px solid var(--color-accent);
@@ -479,6 +479,8 @@ tfoot td {
 }
 
 .gallery-card img {
+  width: 100%;
+  object-fit: cover;
   border-radius: var(--radius-sm);
   margin-bottom: 10px;
 }
@@ -875,11 +877,61 @@ button:disabled {
   border-left: 3px solid var(--color-primary);
 }
 
-/* Адаптивність */
+/* ==========================================================================
+   Адаптивність (@media для desktop, tablet, mobile)
+   ========================================================================== */
+
+/* 1. Великі екрани (1200px+) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+
+  .card {
+    padding: 28px;
+  }
+}
+
+/* 2. Планшети та невеликі ноутбуки (до 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .bio-figure {
+    flex: 0 0 240px;
+  }
+
+  .contact-top-grid {
+    gap: 18px;
+  }
+
+  .overlay-stage {
+    flex: 1 1 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+/* 3. Планшети у портретному режимі та великі смартфони (до 768px) */
 @media (max-width: 768px) {
+  .site-header {
+    position: static;
+    padding: 10px 0;
+  }
+
   .site-header__inner {
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav__list {
+    gap: 6px;
   }
 
   .bio-figure {
@@ -894,5 +946,95 @@ button:disabled {
 
   .overlay-stage {
     flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .form-tabs-nav .btn {
+    flex: 1 1 calc(50% - 10px);
+    text-align: center;
+  }
+}
+
+/* 4. Смартфони (до 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  main.container {
+    padding-top: 16px;
+    padding-bottom: 36px;
+  }
+
+  .card,
+  .sidebar-facts {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .site-nav__list li {
+    flex: 1 1 calc(33.33% - 6px);
+  }
+
+  .site-nav__link {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .gallery-grid,
+  .media-showcase,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-tabs-nav .btn,
+  .form-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .overlay-stage {
+    height: 210px;
+  }
+
+  .overlay-img {
+    width: 130px;
+  }
+
+  .overlay-img--1 {
+    top: 12px;
+    left: 10px;
+  }
+
+  .overlay-img--2 {
+    top: 42px;
+    left: 52px;
+  }
+
+  .overlay-img--3 {
+    top: 72px;
+    left: 94px;
+  }
+
+  th,
+  td {
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
+
+  .back-to-top {
+    bottom: 14px;
+    right: 14px;
+    padding: 9px 13px;
+    font-size: 0.85rem;
   }
 }
